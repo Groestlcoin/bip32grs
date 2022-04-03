@@ -1,4 +1,4 @@
-# bip32
+# bip32grs
 
 A [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) compatible library written in TypeScript with transpiled JavaScript committed to git.
 
