@@ -81,7 +81,6 @@ function verify (t, hd, prv, f, network) {
 validAll.forEach((ff) => {
   tape(ff.comment || ff.base58Priv, (t) => {
     let network
-    if (ff.network === 'litecoin') network = LITECOIN
 
     let hd = BIP32.fromBase58(ff.base58Priv, network)
     verify(t, hd, true, ff, network)
@@ -112,7 +111,6 @@ tape('fromBase58 throws', (t) => {
   fixtures.invalid.fromBase58.forEach((f) => {
     t.throws(() => {
       let network
-      if (f.network === 'litecoin') network = LITECOIN
 
       BIP32.fromBase58(f.string, network)
     }, new RegExp(f.exception))
