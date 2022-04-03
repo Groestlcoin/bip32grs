@@ -203,7 +203,7 @@ tape('throws on wrong types', (t) => {
 })
 
 tape('works when private key has leading zeros', (t) => {
-  let key = 'xprv9s21ZrQH143K3ckY9DgU79uMTJkQRLdbCCVDh81SnxTgPzLLGax6uHeBULTtaEtcAvKjXfT7ZWtHzKjTpujMkUd9dDb8msDeAfnJxrgAYhr'
+  let key = 'xprv9s21ZrQH143K3ckY9DgU79uMTJkQRLdbCCVDh81SnxTgPzLLGax6uHeBULTtaEtcAvKjXfT7ZWtHzKjTpujMkUd9dDb8msDeAfnJxrwjRvN'
   let hdkey = BIP32.fromBase58(key)
 
   t.plan(2)
