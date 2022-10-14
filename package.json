@@ -1,6 +1,6 @@
 {
   "name": "bip32grs",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "A BIP32 compatible library",
   "keywords": [
     "bip32grs",
@@ -37,18 +37,20 @@
     "types"
   ],
   "dependencies": {
-    "@types/node": "10.12.18",
     "bs58grscheck": "^2.1.2",
     "create-hash": "^1.2.0",
     "create-hmac": "^1.1.7",
+    "ripemd160": "^2.0.2",
     "typeforce": "^1.11.5",
     "wifgrs": "^2.0.6"
   },
   "devDependencies": {
+    "@types/node": "10.12.18",
+    "@types/ripemd160": "^2.0.0",
     "nyc": "^15.0.0",
     "prettier": "1.16.4",
     "tape": "^4.13.2",
-    "tiny-secp256k1": "^2.1.0",
+    "tiny-secp256k1": "^2.2.1",
     "tslint": "^6.1.0",
     "typescript": "3.3.3333"
   },
