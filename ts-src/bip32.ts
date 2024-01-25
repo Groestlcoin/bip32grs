@@ -1,10 +1,8 @@
 import * as crypto from './crypto';
 import { testEcc } from './testecc';
-import { base58check } from '@scure/base';
-import { sha256 } from '@noble/hashes/sha256';
+const _bs58check = require('bs58grscheck');
 const typeforce = require('typeforce');
 const wif = require('wifgrs');
-const _bs58check = base58check(sha256);
 const bs58check = {
   encode: (data: Buffer): string => _bs58check.encode(Uint8Array.from(data)),
   decode: (str: string): Buffer => Buffer.from(_bs58check.decode(str)),
@@ -434,7 +432,7 @@ export function BIP32Factory(ecc: TinySecp256k1Interface): BIP32API {
   }
 
   function fromBase58(inString: string, network?: Network): BIP32Interface {
-    const buffer = bs58grscheck.decode(inString);
+    const buffer = bs58check.decode(inString);
     if (buffer.length !== 78) throw new TypeError('Invalid buffer length');
     network = network || BITCOIN;
 

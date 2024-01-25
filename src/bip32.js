@@ -3,11 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.BIP32Factory = void 0;
 const crypto = require("./crypto");
 const testecc_1 = require("./testecc");
-const base_1 = require("@scure/base");
-const sha256_1 = require("@noble/hashes/sha256");
+const _bs58check = require('bs58grscheck');
 const typeforce = require('typeforce');
 const wif = require('wifgrs');
-const _bs58check = (0, base_1.base58check)(sha256_1.sha256);
 const bs58check = {
     encode: (data) => _bs58check.encode(Uint8Array.from(data)),
     decode: (str) => Buffer.from(_bs58check.decode(str)),
@@ -160,7 +158,7 @@ function BIP32Factory(ecc) {
                 // X9.62 encoding for public keys
                 this.publicKey.copy(buffer, 45);
             }
-            return bs58grscheck.encode(buffer);
+            return bs58check.encode(buffer);
         }
         toWIF() {
             if (!this.privateKey)
@@ -280,7 +278,7 @@ function BIP32Factory(ecc) {
         }
     }
     function fromBase58(inString, network) {
-        const buffer = bs58grscheck.decode(inString);
+        const buffer = bs58check.decode(inString);
         if (buffer.length !== 78)
             throw new TypeError('Invalid buffer length');
         network = network || BITCOIN;

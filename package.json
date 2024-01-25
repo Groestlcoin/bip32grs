@@ -37,8 +37,8 @@
     "types"
   ],
   "dependencies": {
-    "@noble/hashes": "^1.2.0",
-    "@scure/base": "^1.1.1",
+    "bs58grscheck": "^3.0.1",
+    "hashes-grs": "^1.2.0",
     "typeforce": "^1.11.5",
     "wifgrs": "^2.0.6"
   },

@@ -1,7 +1,7 @@
-import { hmac } from '@noble/hashes/hmac';
-import { ripemd160 } from '@noble/hashes/ripemd160';
-import { sha256 } from '@noble/hashes/sha256';
-import { sha512 } from '@noble/hashes/sha512';
+import { hmac } from 'hashes-grs/hmac';
+import { ripemd160 } from 'hashes-grs/ripemd160';
+import { sha256 } from 'hashes-grs/sha256';
+import { sha512 } from 'hashes-grs/sha512';
 
 export function hash160(buffer: Buffer): Buffer {
   const sha256Hash = sha256(Uint8Array.from(buffer));
