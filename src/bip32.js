@@ -1,12 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.BIP32Factory = void 0;
 const crypto = require("./crypto");
 const testecc_1 = require("./testecc");
-const bs58grscheck = require('bs58grscheck');
+const _bs58grscheck = require('bs58grscheck');
 const typeforce = require('typeforce');
 const wif = require('wifgrs');
+const bs58grscheck = {
+    encode: (data) => _bs58grscheck.encode(Uint8Array.from(data)),
+    decode: (str) => Buffer.from(_bs58grscheck.decode(str)),
+};
 function BIP32Factory(ecc) {
-    testecc_1.testEcc(ecc);
+    (0, testecc_1.testEcc)(ecc);
     const UINT256_TYPE = typeforce.BufferN(32);
     const NETWORK_TYPE = typeforce.compile({
         wif: typeforce.UInt8,
@@ -241,6 +246,8 @@ function BIP32Factory(ecc) {
         }
         tweakFromPublicKey(t) {
             const xOnlyPubKey = toXOnly(this.publicKey);
+            if (!ecc.xOnlyPointAddTweak)
+                throw new Error('xOnlyPointAddTweak not supported by ecc library');
             const tweakedPublicKey = ecc.xOnlyPointAddTweak(xOnlyPubKey, t);
             if (!tweakedPublicKey || tweakedPublicKey.xOnlyPubkey === null)
                 throw new Error('Cannot tweak public key!');
@@ -256,9 +263,14 @@ function BIP32Factory(ecc) {
         tweakFromPrivateKey(t) {
             const hasOddY = this.publicKey[0] === 3 ||
                 (this.publicKey[0] === 4 && (this.publicKey[64] & 1) === 1);
-            const privateKey = hasOddY
-                ? ecc.privateNegate(this.privateKey)
-                : this.privateKey;
+            const privateKey = (() => {
+                if (!hasOddY)
+                    return this.privateKey;
+                else if (!ecc.privateNegate)
+                    throw new Error('privateNegate not supported by ecc library');
+                else
+                    return ecc.privateNegate(this.privateKey);
+            })();
             const tweakedPrivateKey = ecc.privateAdd(privateKey, t);
             if (!tweakedPrivateKey)
                 throw new Error('Invalid tweaked private key!');
