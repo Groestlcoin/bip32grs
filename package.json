@@ -1,6 +1,6 @@
 {
   "name": "bip32grs",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "type": "module",
   "description": "A BIP32 compatible library",
   "keywords": [
@@ -50,7 +50,7 @@
     "bs58grscheck": "^4.0.0",
     "hashes-grs": "^1.2.0",
     "uint8array-tools": "^0.0.8",
-    "valibot": "^0.37.0",
+    "valibot": "^1.2.0",
     "wifgrs": "^5.0.0"
   },
   "devDependencies": {
