@@ -245,14 +245,46 @@
         "string": "xprvQQQQQQQQQQQQQQQQCviVfJSKyQ1mDYahRjijr5idH2WwLsEd4Hsb2Tyh8RfQMuPh7f7RtyzTtdrbdqqsunu5Mm3wDvUAKRHSC34sJ7in334"
       },
       {
+        "exception": "Invalid buffer length",
+        "network": "bitcoin",
+        "string": "HAsbc6CgKmTYEQg2CTz7m5T8cv4U"
+      },
+      {
         "exception": "Invalid parent fingerprint",
         "network": "bitcoin",
         "string": "xprv9tnJFvAXAXPfPnMTKfwpwnkty7MzJwELVgp4NTBquaKXy4RndyfJJCJJf7zNaVpBpzrwVRutZNLRCVLEcZHcvuCNG3zGbGBcZn57FegtCaD"
       },
       {
+        "exception": "Invalid private key",
+        "network": "bitcoin",
+        "string": "xprv9s21ZrQH143K3yLysFvsu3n1dMwhNusmNHr7xArzAeCc7MQYqDBBStmqnZq6WLi668siBBNs3SjiyaexduHu9sXT9ixTsqptL67ADrPRutV"
+      },
+      {
         "exception": "Invalid index",
         "network": "bitcoin",
         "string": "xprv9s21ZrQYdgnodnKW4Drm1Qg7poU6Gf2WUDsjPxvYiK7iLBMrsjbnF1wsZZQgmXNeMSG3s7jmHk1b3JrzhG5w8mwXGxqFxfrweico7mNhdEJ"
+      },
+      {
+        "exception": "Invalid network version",
+        "network": "litecoin",
+        "string": "1111111111111adADjFaSNPxwXqLjHLj4mBfYxuewDPbw9hEj1uaXCzMxRPXDFF3cUoezTFYom4sEmEVSQmENPPR315cFk9YUFVehJbpUP"
+      },
+      {
+        "exception": "Invalid network version",
+        "string": "8FH81Rao5EgGmdScoN66TJAHsQP7phEMeyMTku9NBJd7hXgaj3HTvSNjqJjoqBpxdbuushwPEM5otvxXt2p9dcw33AqNKzZEPMqGHmz7DpWAgCHf"
+      },
+      {
+        "exception": "Invalid network version",
+        "network": "bitcoin",
+        "string": "Ltpv73XYpw28ZyVe2zEVyiFnxUZxoKLGQNdZ8NxUi1WcqjNmMBgtLbh3KimGSnPHCoLv1RmvxHs4dnKmo1oXQ8dXuDu8uroxrbVxZPA1gaz1L1p"
+      },
+      {
+        "exception": "Invalid buffer length",
+        "string": "9XpNiB4DberdMn4jZiMhNGtuZUd7xUrCEGw4MG967zsVNvUKBEC9XLrmVmFasanWGp15zXfTNw4vW4KdvUAynEwyKjdho9QdLMPA6Uy7U4"
+      },
+      {
+        "exception": "Invalid buffer length",
+        "string": "7JJikZQ2NUXjSAnAF2SjFYE3KXbnnVxzRBNddFE1DjbDEHVGEJzYC7zqSgPoauBJS3cWmZwsER94oYSFrW9vZ4Ch5FtGeifdzmtS3FGYDB1vxFZtqtE4Q"
       },
       {
         "exception": "Invalid parent fingerprint",
@@ -261,6 +293,10 @@
       {
         "exception": "Invalid index",
         "string": "xpub661MyMwTWkfYZq6BEh3ywGVXFvNj5hhzmWMhFBHSqmub31B1LZ9wbJ3DEYXZ8bHXGqnHKfepTud5a2XxGdnnePzZa2m2DyzTnFGBUZLrEFS"
+      },
+      {
+        "exception": "Point is not on the curve",
+        "string": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gYymDsxxRe3WWeZQ7TadaLSdKUffezzczTCpB8j3JP96UwDzjb3Q"
       }
     ],
     "fromSeed": [
@@ -274,29 +310,70 @@
       }
     ],
     "deriveHardened": [
-      2147483648,
-      null,
-      "foo",
-      -1
+      {
+        "exception": "ValiError: Invalid value: Expected <=2147483647 but received 2147483648",
+        "index": 2147483648
+      },
+      {
+        "exception": "ValiError: Invalid type: Expected number but received null",
+        "index": null
+      },
+      {
+        "exception": "ValiError: Invalid type: Expected number but received \"foo\"",
+        "index": "foo"
+      }, 
+      {
+        "exception": "ValiError: Invalid value: Expected >=0 but received -1",
+        "index": -1
+      }
     ],
-    "derive": [
-      4294967296,
-      null,
-      "foo",
-      -1
+    "derive": [ 
+      {
+        "exception": "ValiError: Invalid value: Expected <=4294967295 but received 429496729",
+        "index": 4294967296
+      }, 
+      {
+        "exception": "ValiError: Invalid type: Expected number but received null",
+        "index": null
+      }, 
+      {
+        "exception": "ValiError: Invalid type: Expected number but received \"foo\"",
+        "index": "foo"
+      }, 
+      {
+        "exception": "ValiError: Invalid value: Expected >=0 but received -1",
+        "index": -1
+      }
     ],
     "derivePath": [
-      2,
-      [
-        2,
-        3,
-        4
-      ],
-      "/",
-      "m/m/123",
-      "a/0/1/2",
-      "m/0/  1  /2",
-      "m/0/1.5/2"
+      {
+        "exception": "ValiError: Invalid type: Expected string but received 2",
+        "derivationPath": 2
+      },
+      {
+        "exception": "ValiError: Invalid type: Expected string but received Array",
+        "derivationPath":  [2, 3, 4]
+      }, 
+      {
+        "exception": "ValiError: Invalid format: Expected /^(m\/)?(\\d+'?\/)*\\d+'?$/ but received \"/\"",
+        "derivationPath":  "/"
+      },
+      {
+        "exception": "ValiError: Invalid format: Expected /^(m\/)?(\\d+'?\/)*\\d+'?$/ but received \"m/m/123\"",
+        "derivationPath":  "m/m/123"
+      },
+      {
+        "exception": "ValiError: Invalid format: Expected /^(m\/)?(\\d+'?\/)*\\d+'?$/ but received \"a/0/1/2\"",
+        "derivationPath":  "a/0/1/2"
+      },
+      {
+        "exception": "ValiError: Invalid format: Expected /^(m\/)?(\\d+'?\/)*\\d+'?$/ but received \"m/0/  1  /2\"",
+        "derivationPath":  "m/0/  1  /2"
+      },
+      {
+        "exception": "ValiError: Invalid format: Expected /^(m\/)?(\\d+'?\/)*\\d+'?$/ but received \"m/0/1.5/2\"",
+        "derivationPath":  "m/0/1.5/2"
+      }
     ]
   }
 }
